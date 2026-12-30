@@ -19,7 +19,7 @@ figure,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:10px var(--side);background:var(--tint)}
-.logo img{width:210px}
+.logo img{width:232px}
 header nav{display:flex;gap:22px;margin-left:auto}
 header nav a{color:var(--ink);text-decoration:none;padding:10px 0}
 header nav a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:5px}
@@ -166,7 +166,7 @@ footer .small{color:#CFC6DC;max-width:46em}
   .hero>img{aspect-ratio:1500/1080}
 }
 @media(max-width:560px){
-  .logo img{width:168px}header{gap:12px}header .button{font-size:15px;padding:10px 12px}
+  .logo img{width:176px}header{gap:12px}header .button{font-size:15px;padding:10px 12px}
   .hero p{font-size:18px}
   .pan img{width:640px;max-width:none}
   .pan svg{width:820px;max-width:none}
