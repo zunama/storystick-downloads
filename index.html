@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>StoryStick Studio: custom cabinets, built by you</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Design a single cabinet or an entire kitchen. StoryStick Studio shows you what to buy, where to cut, where to drill, and how to put it all together. Free beta for Mac and Windows.">
+<meta name="description" content="Design a single cabinet or an entire kitchen. StoryStick Studio turns your ideas into a shopping list, cutting plans, shop drawings and step-by-step assembly instructions. Free beta for Mac and Windows.">
 <link rel="canonical" href="https://storystickstudio.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://storystickstudio.com/">
 <meta property="og:title" content="Custom cabinets. Built by you.">
-<meta property="og:description" content="Design a single cabinet or an entire kitchen. StoryStick Studio shows you what to buy, where to cut, where to drill, and how to put it all together.">
+<meta property="og:description" content="Design a single cabinet or an entire kitchen. StoryStick Studio turns your ideas into a shopping list, cutting plans, shop drawings and step-by-step assembly instructions.">
 <meta property="og:image" content="https://storystickstudio.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EDE9F3">
@@ -26,7 +26,7 @@
     <a href="#try">Try it</a>
     <a href="#design">Design</a>
     <a href="#build">Build</a>
-    <a href="#jigs">Jigs</a>
+    <a href="#workbench">Tools</a>
     <a href="#questions">Questions</a>
   </nav>
   <a class="button" href="#download">Get the free beta</a>
@@ -36,8 +36,8 @@
 <section class="hero" id="top">
   <div>
     <h1>Custom cabinets. <span>Built by you.</span></h1>
-    <p>Design a single cabinet or an entire kitchen. StoryStick Studio shows you what to buy, where to cut, where to drill, and how to put it all together.</p>
-    <p class="row"><a class="button" href="#download">Get the free beta</a><a class="button plain" href="#try">Try it below <span aria-hidden="true">↓</span></a></p>
+    <p>Design a single cabinet or an entire kitchen. StoryStick Studio is cabinet design software that turns your ideas into a shopping list, cutting plans, detailed shop drawings and step-by-step assembly instructions.</p>
+    <p class="row"><a class="button" href="#download">Get the free beta</a><a class="button plain" href="#try">Try a cabinet <span aria-hidden="true">↓</span></a></p>
     <p class="small">Free for Mac and Windows. No account required. Works offline.</p>
   </div>
   <img src="img/room.webp" width="1500" height="1218" alt="A kitchen designed in StoryStick Studio, with an island, wall cabinets, a tall pantry and appliances on a wood floor" fetchpriority="high">
@@ -47,9 +47,10 @@
 <section id="try">
   <div class="intro">
     <h2>Start with one cabinet.</h2>
-    <p>Choose a width and drawer count. Watch the cabinet take shape and the cut list update with every change.</p>
+    <p>Choose a cabinet width and the number of drawers. StoryStick calculates every piece you’ll need to build it.</p>
   </div>
-  <p class="nudge">Try changing the width from 27″ to 30″. Watch what happens to the parts.</p>
+  <p class="nudge">Try changing the width from 27″ to 30″.</p>
+  <p class="notice-that">Notice how the bottom and rails get longer while the sides stay the same.</p>
   <form id="picker">
     <fieldset><legend>Cabinet width (inches)</legend><div class="chips" id="widths"></div></fieldset>
     <fieldset><legend>Number of drawers</legend><div class="chips" id="drawers"></div></fieldset>
@@ -57,40 +58,51 @@
   <div class="bench">
     <figure>
       <svg id="front" role="img" aria-label="The front of the cabinet beside a story stick"></svg>
-      <figcaption>The gold strip is a story stick, marked with the height of each drawer front. Drawer 1 is at the top.</figcaption>
+      <figcaption>The gold strip is a story stick. Each mark shows where the top of a drawer front sits above the floor, and the lowest is the top of the toe kick. Drawers are numbered from the top down.</figcaption>
     </figure>
     <div>
       <h3 class="count" id="count" aria-live="polite">One cabinet. 38 pieces.</h3>
-      <p>Every panel, drawer box, rail and drawer front, calculated and organized by material.</p>
+      <p>Every panel, drawer box, rail and drawer front, calculated and organized by material. All dimensions in inches.</p>
       <table>
-        <thead><tr><th>Cut</th><th>Part</th><th>Long</th><th>Wide</th></tr></thead>
+        <thead><tr><th>Qty</th><th>Part</th><th>Length</th><th>Width</th></tr></thead>
         <tbody id="parts"></tbody>
       </table>
-      <button type="button" class="plain" id="more" aria-expanded="false" aria-controls="parts">View complete cut list <span aria-hidden="true">↓</span></button>
+      <button type="button" class="plain" id="more" aria-expanded="false" aria-controls="parts">View all 38 pieces <span aria-hidden="true">↓</span></button>
       <p class="small">This example uses a 34½″ tall, 24″ deep frameless cabinet, dowel construction and Blum TANDEM 21″ drawer runners.</p>
     </div>
   </div>
-  <p class="matters"><strong>Your plywood matters.</strong> A sheet of ¾″ plywood rarely measures exactly ¾″. Enter the actual thickness of your material and StoryStick recalculates the affected parts for you.</p>
+</section>
+
+<section class="more" id="math">
+  <div class="two">
+    <div class="facts">
+      <h2>See the math behind every cut.</h2>
+      <p>A 27″ cabinet doesn’t have a 27″ bottom. The two sides take up some of that space.</p>
+      <p>StoryStick shows you how each dimension is calculated, so you can understand the construction and check the measurements yourself.</p>
+    </div>
+    <figure class="sheet"><div class="pan" tabindex="0" role="group" aria-label="A part’s math"><img loading="lazy" src="img/math.webp" width="1300" height="440" alt="A row of the cut list opened in StoryStick Studio. Cabinet width 27 inches, less 2 times the case thickness, 1 1/2 inches, leaves a bottom 25 1/2 inches long."></div>
+      <figcaption>The bottom of a 27″ cabinet, opened in the cut list.</figcaption></figure>
+  </div>
+  <p class="matters"><strong>Your plywood matters.</strong> A sheet of ¾″ plywood rarely measures exactly ¾″. Change the thickness of your plywood and StoryStick recalculates the parts that depend on it.</p>
 </section>
 
 <section class="tint" id="design">
   <div class="intro">
-    <h2>It starts with your space.</h2>
-    <p>A new kitchen. A bathroom vanity. Floor-to-ceiling built-ins for your office. Or finally getting your workshop organized.</p>
-    <p>Design cabinets around the space you have and the way you want to use it.</p>
+    <h2>Designed to fit your space.</h2>
+    <p>Whether you’re remodeling a kitchen, building a bathroom vanity or finally organizing your workshop, start with the dimensions of your room.</p>
   </div>
   <div class="two">
     <figure class="wide"><div class="pan" tabindex="0" role="group" aria-label="Wall drawing"><img loading="lazy" src="img/wall.webp" width="1400" height="1051" alt="One kitchen wall seen straight on: fridge, dishwasher, window and cabinets, with the width of each one"></div></figure>
     <div class="facts">
-      <h3>See how it fits</h3>
-      <p>Lay out each wall, check your dimensions and explore the entire room in 3D.</p>
-      <h3>Start with a familiar design</h3>
-      <p>Choose from a library of base cabinets, wall cabinets, pantries, vanities, desks and more.</p>
-      <h3>Make it your own</h3>
-      <p>Combine drawers, doors, shelves and open spaces to create a cabinet that fits exactly where you need it.</p>
+      <h3>Plan one wall at a time</h3>
+      <p>Position cabinets, windows and appliances. See how much space remains as you work.</p>
+      <h3>Choose a starting point</h3>
+      <p>Select from a library of base cabinets, wall cabinets, pantries, vanities, desks and more.</p>
+      <h3>Build something unique</h3>
+      <p>Combine drawers, doors, shelves and open compartments to create custom cabinets and built-ins.</p>
     </div>
   </div>
-  <p class="matters"><strong>Already familiar with cabinet notation?</strong> Enter codes like DB27, SB36 and W3030 to lay out a room even faster.</p>
+  <p class="matters"><strong>Comfortable with cabinet notation?</strong> Enter codes such as DB27, SB36 and W3030 to lay out a wall in seconds.</p>
 </section>
 
 <section class="purple" id="buy">
@@ -98,109 +110,86 @@
     <div class="facts">
       <h2>Know what to buy before you make the first cut.</h2>
       <p>StoryStick builds a shopping list for your entire project, including plywood, edge banding, hinges, drawer runners and hardware.</p>
-      <p>Keep track of what you’ve ordered, what’s arrived and what you still need.</p>
+      <p>Change your design and StoryStick updates what you need to buy. Mark what you’ve ordered and what’s arrived.</p>
     </div>
     <figure class="wide"><div class="pan" tabindex="0" role="group" aria-label="Order list"><img loading="lazy" src="img/order.webp" width="1500" height="1050" alt="Order list with sheets of plywood, feet of edge banding and pairs of drawer runners"></div></figure>
   </div>
   <div class="sample">
-    <div><h3>Take a look inside our sample project.</h3><p>One kitchen, two bathrooms and a laundry room. All calculated from a single project.</p></div>
+    <div><h3>One project. Four rooms.</h3><p>The sample project included with StoryStick Studio contains a kitchen, two bathrooms and a laundry room.</p></div>
     <dl><div><dt>Cabinets</dt><dd>34</dd></div><div><dt>Individual parts</dt><dd>604</dd></div><div><dt>Sheets of plywood</dt><dd>44</dd></div></dl>
+    <p class="basis">Based on a rip-first cutting layout.</p>
   </div>
 </section>
 
 <section class="shop" id="build">
   <div class="intro">
     <h2>Take your design into the shop.</h2>
-    <p>This is where your cabinets start to become real.</p>
   </div>
   <div class="views">
     <figure><img loading="lazy" src="img/explode.webp" width="1500" height="1119" alt="A four-drawer base cabinet pulled apart so every panel, rail and drawer box shows">
-      <figcaption>Pulled apart, so every panel, rail and drawer box shows.</figcaption></figure>
+      <figcaption><b>Exploded view.</b> Identify every component before assembly.</figcaption></figure>
     <figure><img loading="lazy" src="img/slice.webp" width="1500" height="1119" alt="The same cabinet sliced from the side in StoryStick Studio, showing the rails, drawer boxes, back, bottom and toe kick">
-      <figcaption>Sliced from the side, so you can see how it goes together.</figcaption></figure>
+      <figcaption><b>Section view.</b> See how the drawer boxes, rails, back and bottom fit together.</figcaption></figure>
+  </div>
+  <div class="step">
+    <div><h3 class="big">Know exactly where to cut and drill.</h3>
+      <p>Every part gets its own dimensioned shop drawing, including rabbets, dowel holes, drawer runners, hinges and shelf pins.</p></div>
+    <figure class="sheet"><div class="pan" tabindex="0" role="group" aria-label="Part drawing"><img loading="lazy" src="img/part.webp" width="1500" height="1059" alt="Shop drawing of a cabinet side, with a measured label for every rail, rabbet and edge"></div></figure>
   </div>
 </section>
 
 <section class="tint" id="cutting">
   <div class="intro">
     <h2 class="whole"><span>Your shop.</span> <span>Your tools.</span> <span>Your way.</span></h2>
-    <p>Everyone works differently. StoryStick creates cutting layouts around the way you work.</p>
+    <p>StoryStick lays out your parts on each sheet of plywood, accounting for saw kerf, edge trimming and grain direction.</p>
+    <p>Choose the cutting sequence that works best in your shop.</p>
   </div>
   <div class="ways">
-    <div><h3 class="big">Rip first</h3><p>Cut long strips to width, then crosscut your parts to length.</p></div>
-    <div><h3 class="big">Crosscut first</h3><p>Break full sheets into smaller, more manageable sections before ripping your parts to width.</p></div>
+    <div><h3 class="big">Rip first</h3><p>Cut full-length strips, then crosscut each part to length.</p></div>
+    <div><h3 class="big">Crosscut first</h3><p>Break down full sheets into smaller sections, then rip each part to width.</p></div>
   </div>
-  <p class="switch">Switch between layouts to compare material requirements and choose what works best in your shop.</p>
   <figure class="sheet">
-    <form id="firstcut"><fieldset><legend>Cutting strategy</legend><div class="chips">
+    <form id="firstcut"><fieldset><legend>Cutting sequence</legend><div class="chips">
       <label><input type="radio" id="cut-rip" name="first" value="rip" checked><span>Rip first</span></label>
       <label><input type="radio" id="cut-cross" name="first" value="cross"><span>Crosscut first</span></label>
     </div></fieldset></form>
     <p id="cutnote" aria-live="polite"></p>
     <div class="pan" tabindex="0" role="group" aria-label="Plywood layout"><svg id="layout" role="img" viewBox="-.3 -.3 96.600 48.600"></svg></div>
   </figure>
-  <div class="pair">
-    <div>
-      <table class="compare">
-        <thead><tr><th>Cutting strategy</th><th>Plywood required</th></tr></thead>
-        <tbody><tr><td>Rip first</td><td id="sheets-rip">44 sheets</td></tr><tr><td>Crosscut first</td><td id="sheets-cross">45 sheets</td></tr></tbody>
-      </table>
-      <p>Same project. Different cutting strategies. You decide which works best for your shop.</p>
-    </div>
-    <div><h3 class="big">Make every sheet count.</h3>
-      <p>StoryStick lays out your parts on plywood, accounting for blade width, edge trimming and grain direction.</p>
-      <p>Every cut runs edge to edge, so you can follow the layout with a track saw or table saw.</p></div>
+  <div class="sums">
+    <table class="compare">
+      <thead><tr><th>Cutting sequence</th><th>Plywood required</th></tr></thead>
+      <tbody><tr><td>Rip first</td><td id="sheets-rip">44 sheets</td></tr><tr><td>Crosscut first</td><td id="sheets-cross">45 sheets</td></tr></tbody>
+    </table>
+    <p>Every cut runs from edge to edge, making the layouts suitable for a track saw or table saw.</p>
   </div>
 </section>
 
-<section class="shop" id="drawings">
-  <div class="step first">
-    <div><h3 class="big">Know exactly where to cut and drill.</h3>
-      <p>Every part gets its own dimensioned shop drawing, including rabbets, dowel holes, drawer runners, hinges and shelf pins.</p></div>
-    <figure class="sheet"><div class="pan" tabindex="0" role="group" aria-label="Part drawing"><img loading="lazy" src="img/part.webp" width="1500" height="1059" alt="Shop drawing of a cabinet side, with a measured label for every rail, rabbet and edge"></div></figure>
-  </div>
-  <div class="pair">
-    <div><h3 class="big">Keep everything organized.</h3>
+<section class="shop" id="assembly">
+  <div class="two flip">
+    <div class="facts">
+      <h2>Know what comes next.</h2>
+      <p>StoryStick creates an assembly checklist for each cabinet based on its design and construction method.</p>
+      <p>Work through the instructions at your own pace and check off each step as you go.</p>
+      <h3>Keep the pieces straight</h3>
       <p>Print a label for every piece with its cabinet, part name and dimensions. A scannable QR code puts the same information on your phone.</p>
-      <p>Check off each piece as you cut it.</p></div>
-    <div><h3 class="big">Put it all together.</h3>
-      <p>Follow step-by-step assembly instructions for each cabinet, from the first panel to the last drawer.</p></div>
-  </div>
-</section>
-
-<section class="tint" id="jigs">
-  <div class="intro">
-    <h2>A little help with the holes.</h2>
-    <p>Accurate, repeatable drilling makes a difference. We designed four jigs to work with StoryStick’s shop drawings.</p>
-    <p>Each jig references the edge of your workpiece and uses steel bushings to guide your drill bit.</p>
-  </div>
-  <ul class="jigs">
-    <li><img loading="lazy" src="img/dowel.webp" width="900" height="414" alt="Dowel jig with five lettered holes"><h3>Dowel jig</h3><p>Align and join cabinet sides, bottoms and rails.</p></li>
-    <li><img loading="lazy" src="img/drawer.webp" width="1100" height="396" alt="Long drawer jig with a row of lettered holes"><h3>Drawer jig</h3><p>Position drawer runners and hinge mounting plates.</p></li>
-    <li><img loading="lazy" src="img/cup.webp" width="800" height="568" alt="Hinge jig with one large hole and two smaller ones"><h3>Hinge jig</h3><p>Locate the 35 mm hinge cup and mounting holes.</p></li>
-    <li><img loading="lazy" src="img/shelf.webp" width="800" height="531" alt="Shelf pin jig with five lettered holes"><h3>Shelf pin jig</h3><p>Drill evenly spaced shelf pin holes using the 32 mm system.</p></li>
-  </ul>
-  <!-- Until the jigs are out, "data-until-jigs" shows and "data-jigs" stays hidden. README.md says how to switch. -->
-  <p class="getjigs" data-until-jigs>The 3D printing files are on the way.</p>
-  <div class="getjigs" data-jigs hidden>
-    <div><h3>Print your own.</h3>
-      <p>Download the 3D printing files, complete with a hardware list.</p>
-      <p class="small">Print them for your own shop, and sell the cabinets you make with them. Please don’t share or sell the files or the printed jigs. Try them on scrap first.</p></div>
-    <p class="row"><a class="button" href="https://github.com/zunama/StoryStickWebsite/releases/latest/download/StoryStick-Studio-jigs.zip">Download jig files</a></p>
+    </div>
+    <figure class="sheet"><div class="pan" tabindex="0" role="group" aria-label="Assembly checklist"><img loading="lazy" src="img/assemble.webp" width="1352" height="716" alt="The assembly checklist in StoryStick Studio for a four-drawer base cabinet, with three of its six steps checked off: toe kick box, case, and back"></div>
+      <figcaption>The checklist for a four-drawer base cabinet, with three of its six steps done.</figcaption></figure>
   </div>
 </section>
 
 <section class="goldband" id="download">
   <div class="intro">
     <h2>What will you build first?</h2>
+    <p class="promise">Build your first cabinet with StoryStick. Understand how to build your next one.</p>
     <p>Download StoryStick Studio and explore a complete four-room project, or start designing something of your own.</p>
-    <p>The entire application is yours to try during the free beta.</p>
   </div>
-  <p class="matters"><strong>About the beta</strong>Version 0.5.9 supports creating new projects through June 30, 2027. After that date, you can continue opening, editing and printing your existing projects.</p>
+  <p class="matters"><strong>Free beta through June 30, 2027</strong>Create as many projects as you like during the beta. After June 30, you can continue opening, editing and printing your existing projects. This version will no longer create new projects.</p>
   <div class="get">
     <div>
       <h3>Mac</h3>
-      <p>macOS 12 or later<br>Apple silicon and Intel<br>28 MB</p>
+      <p>Version 0.5.9<br>macOS 12 or later<br>Apple silicon and Intel<br>28 MB</p>
       <p class="notice">This beta isn’t signed with Apple yet, so your Mac will warn you the first time you open it.</p>
       <a class="button" href="https://github.com/zunama/StoryStickWebsite/releases/latest/download/StoryStick-Studio-mac.zip">Download for Mac</a>
       <details>
@@ -215,7 +204,7 @@
     </div>
     <div>
       <h3>Windows</h3>
-      <p>Windows 10 or 11<br>64-bit<br>24 MB</p>
+      <p>Version 0.5.9<br>Windows 10 or 11<br>64-bit<br>24 MB</p>
       <p class="notice">This beta isn’t signed for Windows yet, so Windows may warn you the first time you open it.</p>
       <a class="button" href="https://github.com/zunama/StoryStickWebsite/releases/latest/download/StoryStick-Studio-windows.zip">Download for Windows</a>
       <details>
@@ -244,44 +233,66 @@
     <p>That same idea is at the heart of StoryStick Studio.</p>
   </div>
   <svg id="bench" viewBox="0 0 620 560" role="img" aria-label="Drawing of a wooden story stick lying across a cabinet side, with pencil marks for each drawer carried over to the panel"></svg>
+</section>
+
+<section id="workbench">
+  <div class="intro">
+    <h2>From the screen to the workbench.</h2>
+    <p class="lead">Meet the physical StoryStick.</p>
+    <p>An aluminum measuring bar with adjustable markers transfers dimensions directly from your cabinet drawings to your workpiece.</p>
+  </div>
   <div class="real">
-    <img class="all" loading="lazy" src="img/stick-metal.webp" width="2000" height="719" alt="Computer rendering of the whole story stick: a long aluminum bar with an inch scale, a purple hook at one end, five purple sliding markers with gold knobs, and a purple cap at the other end">
-    <img loading="lazy" src="img/stick-metal-close.webp" width="880" height="484" alt="Close-up of two sliding markers on the aluminum bar, each with a window over the scale">
-    <div><p class="tag now">Coming soon</p>
-      <h3 class="big">A real story stick.</h3>
-      <p>It works with the app. StoryStick Studio lists the measurements, and you set the markers to match.</p>
-      <p>It’s an aluminum bar with a hook at one end. There are two types of markers, and one stick holds many of both. Edge markers mark the front edge and face of a board. Center markers, which are optional, mark the middle.</p>
-      <p><b>Sold separately from the app.</b></p>
+    <img class="all" loading="lazy" src="img/stick-metal.webp" width="2400" height="857" alt="Computer rendering of the whole story stick lying on a cabinet side: a long aluminum bar with an inch scale, a purple hook at one end and five purple sliding markers">
+    <img loading="lazy" src="img/stick-metal-close.webp" width="1200" height="800" alt="Close-up of the story stick hooked over the edge of a panel, with two sliding markers on the aluminum bar">
+    <div><p class="tag now">Currently in development</p>
+      <h3 class="big">Set it once. Mark both sides.</h3>
+      <p>The markers stay locked in position, helping you maintain consistent measurements across both panels.</p>
+      <p><b>Available separately when released.</b></p>
       <p class="small">The pictures are computer renderings of the design.</p></div>
     <div class="how">
       <ol>
-        <li><b>Read the heights.</b> Open the drawing of the cabinet side. They run up the front edge, measured from the bottom.</li>
-        <li><b>Set the markers once.</b> Slide each one to its height and lock it.</li>
-        <li><b>Mark both sides.</b> Hook the stick on the bottom edge of one side and mark it. Then flip the stick over for the opposite side. The markers stay locked, so the two sides match.</li>
+        <li><b>Read the drawing.</b> Find the rail and panel locations on your cabinet drawing.</li>
+        <li><b>Set the markers.</b> Slide each marker into position and lock it.</li>
+        <li><b>Transfer the measurements.</b> Hook the StoryStick onto one cabinet side and mark the locations. Then flip it over for the opposite side.</li>
       </ol>
       <figure><div class="pan" tabindex="0" role="group" aria-label="Drawing of a cabinet side"><img loading="lazy" src="img/part.webp" width="1500" height="1059" alt="StoryStick Studio's drawing of a cabinet side, with the height of the bottom, three rails and the top rail listed up the front edge, measured from the bottom edge"></div>
-        <figcaption class="small">This drawing is in the app today. Until the stick is ready, pencil the heights on a strip of wood.</figcaption></figure>
+        <figcaption class="small">This drawing is in StoryStick Studio today. A strip of wood and a pencil will do until the StoryStick is ready.</figcaption></figure>
     </div>
-    <img class="own" loading="lazy" src="img/stick-printed.webp" width="1400" height="538" alt="Computer rendering of the printed story stick: a long purple stick with an inch scale, a hook at one end and two sliding markers">
-    <div class="own"><p class="tag now">Coming soon</p>
-      <h3 class="big">Or print your own.</h3>
-      <p>Have a 3D printer? There will be a version of the story stick you can print yourself.</p></div>
+    <img class="own" loading="lazy" src="img/stick-printed.webp" width="1400" height="700" alt="Computer rendering of the printed story stick: a long purple stick with an inch scale, a hook at one end and two sliding markers">
+    <div class="own"><h3 class="big">Prefer to make your own?</h3>
+      <p>A 3D-printable version is also in development.</p></div>
   </div>
 </section>
 
-<section class="tint" id="system">
+<section class="tint" id="jigs">
+  <div class="jigtop">
   <div class="intro">
-    <h2>A cabinetmaking system.</h2>
-    <p>You’re the craftsperson. StoryStick is your assistant.</p>
+    <h2>Put every hole in its place.</h2>
+    <p>StoryStick’s drilling jigs are designed to work alongside your shop drawings. Position the jig against the workpiece and use the steel bushings to guide your drill.</p>
+    <p class="tag now">Currently in development</p>
+    <p class="small">The pictures are computer renderings of the design. They show a steel bushing in every hole, but you’ll use just a few and move them from hole to hole.</p>
   </div>
-  <div class="trio">
-    <div><p class="tag now">Free beta</p><h3 class="big">StoryStick Studio</h3><p>The software that plans the work.</p></div>
-    <div><p class="tag">Coming soon</p><h3 class="big">StoryStick Jigs</h3><p>The tools that help you do it.</p></div>
-    <div><p class="tag">Coming soon</p><h3 class="big">StoryStick Workshop</h3><p>The lessons that teach you how.</p></div>
+  <figure><a class="zoom" href="img/large/in-use.webp" aria-label="Enlarge the picture of the dowel jig in use"><img loading="lazy" src="img/in-use.webp" width="1400" height="933" alt="Computer rendering of the dowel jig hooked over the edge of a plywood panel, with a drill bit going through a steel bushing and wood chips around it"><span aria-hidden="true">+</span></a>
+    <figcaption class="small">The dowel jig guides the bit through a steel bushing.</figcaption></figure>
+  </div>
+  <ul class="jigs">
+    <li><a class="zoom" href="img/large/dowel.webp" aria-label="Enlarge the picture of the dowel jig"><img loading="lazy" src="img/dowel.webp" width="1000" height="667" alt="Purple dowel jig on the edge of a plywood panel, with white lettering, steel bushings in its five lettered holes and a drill bit in the middle one"><span aria-hidden="true">+</span></a><h3>Dowel jig</h3><p>Align and join cabinet sides, bottoms and rails.</p></li>
+    <li><a class="zoom" href="img/large/cup.webp" aria-label="Enlarge the picture of the hinge jig"><img loading="lazy" src="img/cup.webp" width="1000" height="667" alt="Purple hinge jig on the edge of a panel, with a large drill bit between two smaller holes"><span aria-hidden="true">+</span></a><h3>Hinge jig</h3><p>Locate the 35 mm hinge cup and mounting holes.</p></li>
+    <li><a class="zoom" href="img/large/shelf.webp" aria-label="Enlarge the picture of the shelf pin jig"><img loading="lazy" src="img/shelf.webp" width="1000" height="667" alt="Purple shelf pin jig with five lettered holes, a pin in the first and a drill bit in the third"><span aria-hidden="true">+</span></a><h3>Shelf pin jig</h3><p>Drill evenly spaced shelf pin holes using the 32 mm system.</p></li>
+    <li><a class="zoom" href="img/large/drawer.webp" aria-label="Enlarge the picture of the drawer jig"><img loading="lazy" src="img/drawer.webp" width="1400" height="700" alt="Long purple drawer jig lying along a plywood panel, with a row of lettered holes and a drill bit in one"><span aria-hidden="true">+</span></a><h3>Drawer jig</h3><p>Position drawer runners and hinge mounting plates.</p></li>
+    <li><a class="zoom" href="img/large/rail.webp" aria-label="Enlarge the picture of the rail jig"><img loading="lazy" src="img/rail.webp" width="1100" height="733" alt="Purple rail jig hooked over the edge of a panel, with a drill bit in it"><span aria-hidden="true">+</span></a><h3>Rail jig</h3><p>Drill dowel holes in rails 3½″ and wider.</p></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>We’re just getting started.</h2>
+  <div class="nownext">
+    <div><h3 class="big">Available today</h3><ul><li>StoryStick Studio for Mac and Windows</li><li>Frameless cabinet design</li><li>Shop drawings and cutting layouts</li><li>Material and hardware lists</li><li>Assembly instructions</li></ul></div>
+    <div><h3 class="big">In development</h3><ul><li>Face-frame cabinetry</li><li>Additional hardware support</li><li>StoryStick drilling jigs</li><li>Adjustable story sticks</li><li>StoryStick Workshop, the lessons that teach you how</li></ul></div>
   </div>
 </section>
 
-<section id="questions">
+<section class="tint" id="questions">
   <h2>A few things you might be wondering.</h2>
   <div class="qa">
     <div><h3>Can I build cabinets with basic tools?</h3><p>StoryStick is designed with the home workshop in mind. Its cutting layouts work with track saws and table saws, and its drilling jigs are designed for use with a handheld drill. The additional tools you’ll need depend on your construction method.</p></div>
@@ -289,27 +300,30 @@
     <div><h3>How are the cabinets assembled?</h3><p>Choose dowels or screws. Cabinet backs sit in a rabbet, and base cabinets rest on a separate toe kick assembly.</p></div>
     <div><h3>Can I work in inches or millimeters?</h3><p>Yes. Choose your preferred measurement system for each project.</p></div>
     <div><h3>Which hardware is supported?</h3><p>StoryStick currently supports Blum drawer runners and hinges, the 32 mm cabinet system and selected Rev-A-Shelf pullouts. Other manufacturers are coming soon.</p></div>
-    <div data-jigs hidden><h3>Do I need a 3D printer?</h3><p>Only to print the jigs. You can build without them, because every hole is measured on the shop drawings.</p></div>
+    <div><h3>Do I need the StoryStick jigs?</h3><p>No. The shop drawings include hole locations and dimensions, so you can build your cabinets using your existing tools.</p></div>
     <div><h3>Where are my projects stored?</h3><p>On your computer. StoryStick works offline and checks for software updates when you open it.</p></div>
   </div>
 </section>
 
-<section class="tint" id="maker">
-  <div class="two">
-    <div class="maker">
-      <h2>Built by someone who builds cabinets.</h2>
-      <p>I love woodworking. It’s where I go to unwind, challenge myself and make something that will outlast me.</p>
-      <p>I also know how intimidating that first cabinet can be.</p>
-      <p>How wide should the drawer be? Where do the holes go? How much plywood do I need? What happens if I get it wrong?</p>
-      <p>I’ve spent more than 25 years developing software and a decade teaching computer science. StoryStick Studio brings those experiences together with something I love doing.</p>
-      <p>I wanted to make building cabinets accessible to more people. Whether you have a fully equipped workshop or you’re working in your garage with a handful of tools, you deserve the opportunity to build something you’re proud of.</p>
+<section id="maker">
+  <h2>It started with a bathroom cabinet.</h2>
+  <div class="letter">
+    <div>
+      <p>Thirty years ago, I built a bathroom wall cabinet for our first home.</p>
+      <p>My wife was overjoyed with it. I still remember how good that made me feel.</p>
+      <p>I started my career as a journeyman electrician. I spent twelve years in the trades, more than two decades developing software and ten years teaching computer science. Throughout it all, construction and craftsmanship have remained a constant in my life.</p>
+      <p>There’s something about working with my hands that I’ve never been able to replace.</p>
+      <p>Measuring. Cutting. Sanding. Putting in a good day’s work and having something tangible to show for it.</p>
     </div>
-    <div class="belief">
-      <p class="big">Craftsmanship isn’t about the tools. It’s about the person using them.</p>
-      <p>That’s why I built StoryStick Studio.</p>
-      <p class="sign"><strong>James McLaughlin</strong><br>Woodworker, teacher and creator of StoryStick Studio</p>
+    <div>
+      <p>My workshop is where I unplug from a world of ones and zeros.</p>
+      <p>There’s a little irony in developing software to help people spend more time away from their computers. But that’s exactly what I’m trying to do.</p>
+      <p>StoryStick Studio brings together three things I’ve spent much of my life doing. Building things, solving problems and teaching others.</p>
+      <p>And if I can help someone experience the same satisfaction I felt thirty years ago, standing in the bathroom of our first home, then I’ll have accomplished what I set out to do.</p>
+      <div class="signed"><img loading="lazy" src="img/signature.webp" width="1483" height="453" alt="James McLaughlin’s signature"><strong>James McLaughlin</strong><br>Tradesman, software developer, teacher and woodworker</div>
     </div>
   </div>
+  <p class="belief">“Craftsmanship isn’t about the tools. It’s about the person using them.”</p>
 </section>
 
 <section class="purple last">
@@ -323,6 +337,11 @@
   <img src="img/logo-dark.svg" alt="StoryStick Studio" width="1048" height="177" loading="lazy">
   <p class="small">Blum and Rev-A-Shelf are trademarks of their owners, who aren’t connected with StoryStick Studio.</p>
 </footer>
+<dialog id="enlarged" aria-label="Enlarged picture">
+  <button type="button">Close</button>
+  <img alt="">
+  <p></p>
+</dialog>
 <script src="cabinets.js"></script>
 <script src="site.js"></script>
 </body>

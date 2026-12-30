@@ -48,6 +48,7 @@
     else frame = requestAnimationFrame(step);
 
     $("count").textContent = `One cabinet. ${pieces} pieces.`;
+    $("more").innerHTML = isWhole ? 'Show less <span aria-hidden="true">↑</span>' : `View all ${pieces} pieces <span aria-hidden="true">↓</span>`;
     // A size that isn't what it was lights up.
     const before = new Map(last?.parts.map(([, name, ...size]) => [name, size]));
     const cell = (name, i, size) => `<td${last && before.get(name)?.[i] !== size ? ' class="new"' : ""}>${size}</td>`;
@@ -62,22 +63,17 @@
   $("more").addEventListener("click", () => {
     isWhole = !isWhole;
     $("more").setAttribute("aria-expanded", String(isWhole));
-    $("more").innerHTML = isWhole ? 'Show less <span aria-hidden="true">↑</span>' : 'View complete cut list <span aria-hidden="true">↓</span>';
     show();
   });
   show();
 
   /* ---- Make every sheet count: the same project ripped first, or crosscut first ---- */
   {
-    const WAYS = {
-      rip: "ripped first",
-      cross: "crosscut first",
-    };
     const SIZE = 1.25;
     const fits = (words, room) => words.length * SIZE * 0.5 < room - 0.6;
     const lay = () => {
       const first = $("firstcut").elements.first.value, { sheets, pieces, firstCuts } = window.LAYOUTS[first];
-      $("cutnote").textContent = `One of ${sheets} sheets in the sample project, ${WAYS[first]}. The purple lines are the first cuts.`;
+      $("cutnote").textContent = `One of ${sheets} sheets in the sample project. The purple lines are the first cuts.`;
       $("layout").setAttribute("aria-label", `One 4 by 8 sheet of plywood with ${pieces.filter(([, , , , name]) => name).length} parts laid out, ${first === "rip" ? "ripped" : "crosscut"} first`);
       $("layout").innerHTML = '<rect width="96" height="48" fill="#8B6A3E" stroke="#1C1428" stroke-width=".3"/>'
         + pieces.map(([x, down, long, wide, name, size]) => {
@@ -92,7 +88,7 @@
         }).join("")
         + firstCuts.map((at) => `<path d="${first === "rip" ? `M0 ${at + 0.06}H96` : `M${at + 0.06} 0V48`}" stroke="#6D3FB0" stroke-width=".4"/>`).join("");
     };
-    for (const first of Object.keys(WAYS)) $(`sheets-${first}`).textContent = `${window.LAYOUTS[first].sheets} sheets`;
+    for (const first of Object.keys(window.LAYOUTS)) $(`sheets-${first}`).textContent = `${window.LAYOUTS[first].sheets} sheets`;
     $("firstcut").addEventListener("change", lay);
     $("firstcut").addEventListener("submit", (event) => event.preventDefault());
     lay();
@@ -120,4 +116,21 @@
         <text x="270" y="${at(height) + (height === 4 ? -10 : 20)}">${name}</text>`).join("")}
       <g transform="translate(62 330) rotate(-14)"><rect x="6" y="8" width="16" height="170" fill="#3B2719" opacity=".5"/><rect width="16" height="150" fill="#6D3FB0"/><rect width="5" height="150" fill="#8A60C8"/><rect y="-14" width="16" height="14" fill="#C9C3D2"/><path d="M0 150H16L8 178Z" fill="#EBCB94"/><path d="M5.500 169.500H10.500L8 178Z" fill="#1C1428"/></g>`;
   }
+}
+
+/* ---- Enlarge a picture. Without this script, the link opens the picture by itself. ---- */
+{
+  const box = document.getElementById("enlarged"), [image, caption] = [box.querySelector("img"), box.querySelector("p")];
+  document.querySelectorAll(".zoom").forEach((link) => link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !box.showModal) return;
+    event.preventDefault();
+    const item = link.closest("li, figure"), small = link.querySelector("img");
+    image.src = link.getAttribute("href");
+    image.alt = small.alt;
+    caption.textContent = [...item.querySelectorAll("h3, p, figcaption")].map((part) => part.textContent.replace(/\.$/, "")).join(". ") + ".";
+    box.showModal();
+  }));
+  // The button, or anywhere outside the picture, closes it. Escape already does.
+  box.addEventListener("click", (event) => { if (event.target === box || event.target.closest("button")) box.close(); });
+  box.addEventListener("close", () => image.removeAttribute("src"));
 }
