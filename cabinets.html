@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cabinets: StoryStick Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design a single cabinet or an entire kitchen, and get every piece you need to cut to build it.">
+<link rel="canonical" href="https://storystickstudio.com/cabinets.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://storystickstudio.com/cabinets.html">
+<meta property="og:title" content="Cabinets: StoryStick Studio">
+<meta property="og:description" content="Design a single cabinet or an entire kitchen, and get every piece you need to cut to build it.">
+<meta property="og:image" content="https://storystickstudio.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDE9F3">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/BarlowCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header>
+  <a class="logo" href="index.html" aria-label="StoryStick Studio, main page"><img src="img/logo.svg" alt="StoryStick Studio" width="1048" height="177"></a>
+  <nav aria-label="Pages">
+    <a href="cabinets.html" aria-current="page">Cabinets</a>
+    <a href="closets.html">Closets</a>
+    <a href="tools.html">Tools</a>
+  </nav>
+  <a class="button" href="index.html#download">Get the free beta</a>
+</header>
+
+<main id="main">
+<section class="tint" id="design">
+  <div class="intro">
+    <h1 class="sub">Cabinets designed to fit your space.</h1>
+    <p>Whether you’re remodeling a kitchen, building a bathroom vanity or finally organizing your workshop, start with the dimensions of your room.</p>
+  </div>
+  <div class="two">
+    <figure class="wide"><div class="pan" tabindex="0" role="group" aria-label="Wall drawing"><img loading="lazy" src="img/wall.webp" width="1400" height="1051" alt="One kitchen wall seen straight on: fridge, dishwasher, window and cabinets, with the width of each one"></div></figure>
+    <div class="facts">
+      <h3>Plan one wall at a time</h3>
+      <p>Position cabinets, windows and appliances. See how much space remains as you work.</p>
+      <h3>Choose a starting point</h3>
+      <p>Select from a library of base cabinets, wall cabinets, pantries, vanities, desks and more.</p>
+      <h3>Build something unique</h3>
+      <p>Combine drawers, doors, shelves and open compartments to create custom cabinets and built-ins.</p>
+    </div>
+  </div>
+  <p class="matters"><strong>Comfortable with cabinet notation?</strong> Enter codes such as DB27, SB36 and W3030 to lay out a wall in seconds.</p>
+</section>
+
+<section id="try">
+  <div class="intro">
+    <h2>Start with one cabinet.</h2>
+    <p>Choose a cabinet width and the number of drawers. StoryStick calculates every piece you’ll need to build it.</p>
+  </div>
+  <p class="nudge">Try changing the width from 27″ to 30″.</p>
+  <p class="notice-that">Notice how the bottom and rails get longer while the sides stay the same.</p>
+  <form id="picker">
+    <fieldset><legend>Cabinet width (inches)</legend><div class="chips" id="widths"></div></fieldset>
+    <fieldset><legend>Number of drawers</legend><div class="chips" id="drawers"></div></fieldset>
+  </form>
+  <div class="bench">
+    <figure>
+      <svg id="front" role="img" aria-label="The front of the cabinet beside a story stick"></svg>
+      <figcaption>The gold strip is a story stick. Each mark shows where the top of a drawer front sits above the floor, and the lowest is the top of the toe kick. Drawers are numbered from the top down.</figcaption>
+    </figure>
+    <div>
+      <h3 class="count" id="count" aria-live="polite">One cabinet. 38 pieces.</h3>
+      <p>Every panel, drawer box, rail and drawer front, calculated and organized by material. All dimensions in inches.</p>
+      <table>
+        <thead><tr><th>Qty</th><th>Part</th><th>Length</th><th>Width</th></tr></thead>
+        <tbody id="parts"></tbody>
+      </table>
+      <button type="button" class="plain" id="more" aria-expanded="false" aria-controls="parts">View all 38 pieces <span aria-hidden="true">↓</span></button>
+      <p class="small">This example uses a 34½″ tall, 24″ deep frameless cabinet, dowel construction and Blum TANDEM 21″ drawer runners.</p>
+    </div>
+  </div>
+</section>
+
+<section class="purple" id="sample">
+  <div class="sample alone">
+    <div><h2>One project. Four rooms.</h2><p>The sample project included with StoryStick Studio contains a kitchen, two bathrooms and a laundry room.</p></div>
+    <dl><div><dt>Cabinets</dt><dd>34</dd></div><div><dt>Individual parts</dt><dd>604</dd></div><div><dt>Sheets of plywood</dt><dd>44</dd></div></dl>
+    <p class="basis">Based on a rip-first cutting layout.</p>
+  </div>
+</section>
+
+<section class="tint" id="cutting">
+  <div class="intro">
+    <h2 class="whole"><span>Your shop.</span> <span>Your tools.</span> <span>Your way.</span></h2>
+    <p>StoryStick lays out your parts on each sheet of plywood, accounting for saw kerf, edge trimming and grain direction.</p>
+    <p>Choose the cutting sequence that works best in your shop.</p>
+  </div>
+  <div class="ways">
+    <div><h3 class="big">Rip first</h3><p>Cut full-length strips, then crosscut each part to length.</p></div>
+    <div><h3 class="big">Crosscut first</h3><p>Break down full sheets into smaller sections, then rip each part to width.</p></div>
+  </div>
+  <figure class="sheet">
+    <form id="firstcut"><fieldset><legend>Cutting sequence</legend><div class="chips">
+      <label><input type="radio" id="cut-rip" name="first" value="rip" checked><span>Rip first</span></label>
+      <label><input type="radio" id="cut-cross" name="first" value="cross"><span>Crosscut first</span></label>
+    </div></fieldset></form>
+    <p id="cutnote" aria-live="polite"></p>
+    <div class="pan" tabindex="0" role="group" aria-label="Plywood layout"><svg id="layout" role="img" viewBox="-.3 -.3 96.600 48.600"></svg></div>
+  </figure>
+  <div class="sums">
+    <table class="compare">
+      <thead><tr><th>Cutting sequence</th><th>Plywood required</th></tr></thead>
+      <tbody><tr><td>Rip first</td><td id="sheets-rip">44 sheets</td></tr><tr><td>Crosscut first</td><td id="sheets-cross">45 sheets</td></tr></tbody>
+    </table>
+    <p>Every cut runs from edge to edge, making the layouts suitable for a track saw or table saw.</p>
+  </div>
+</section>
+
+<section class="shop" id="assembly">
+  <div class="intro"><h2>See how it goes together.</h2></div>
+  <div class="views">
+    <figure><img loading="lazy" src="img/slice.webp" width="1500" height="1119" alt="A four-drawer base cabinet sliced from the side in StoryStick Studio, showing the rails, drawer boxes, back, bottom and toe kick">
+      <figcaption><b>Section view.</b> See how the drawer boxes, rails, back and bottom fit together.</figcaption></figure>
+    <figure><img loading="lazy" src="img/assemble.webp" width="1636" height="704" alt="The assembly checklist in StoryStick Studio for a four-drawer base cabinet, with three of its six steps checked off: toe kick box, case, and back">
+      <figcaption><b>Assembly checklist.</b> A four-drawer base cabinet, with three of its six steps done.</figcaption></figure>
+  </div>
+</section>
+
+<section class="purple last">
+  <h2>Imagine saying, “I built that.”</h2>
+  <a class="button" href="index.html#download">Get the free beta</a>
+  <p>Mac and Windows · Free beta</p>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-dark.svg" alt="StoryStick Studio" width="1048" height="177" loading="lazy">
+  <p class="small">Blum and Rev-A-Shelf are trademarks of their owners, who aren’t connected with StoryStick Studio.</p>
+</footer>
+<script src="cabinets.js"></script>
+<script src="try.js"></script>
+</body>
+</html>
