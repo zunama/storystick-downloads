@@ -131,9 +131,9 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--purple)}
 .get>div{background:#fff;border-radius:6px;padding:clamp(18px,3vw,32px);display:grid;gap:10px;align-content:start;justify-items:start}
 .get h3{font-size:34px}
 
-.why{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.why{background:var(--tint);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .why .intro{margin:0;gap:18px}
-.why .said{font:600 30px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--gold)}
+.why .said{font:600 30px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--purple)}
 .real{border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:#fff;color:var(--ink);border-radius:8px;overflow:hidden;align-items:stretch}
 .real img{width:100%;height:100%;object-fit:cover}
 .real .all{grid-column:1/-1;border-bottom:1px solid var(--line)}
