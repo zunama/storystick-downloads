@@ -67,7 +67,7 @@
       <p>StoryStick builds a shopping list for your entire project, including plywood, edge banding, hinges, drawer runners and hardware.</p>
       <p>Change your design and StoryStick updates what you need to buy. Keep track of what you’ve ordered, what’s arrived and what you still need.</p>
     </div>
-    <figure class="wide"><div class="pan" tabindex="0" role="group" aria-label="Order list"><img loading="lazy" src="img/order.webp" width="1500" height="1305" alt="Order list with sheets of plywood, feet of edge banding and pairs of drawer runners"></div></figure>
+    <figure class="wide"><div class="pan" tabindex="0" role="group" aria-label="Order list"><img loading="lazy" src="img/order.webp" width="1500" height="1250" alt="Order list with sheets of plywood, feet of edge banding and pairs of drawer runners"></div></figure>
   </div>
 </section>
 
@@ -78,7 +78,7 @@
   <div class="views">
     <figure><img loading="lazy" src="img/explode.webp" width="1500" height="1119" alt="A four-drawer base cabinet pulled apart so every panel, rail and drawer box shows">
       <figcaption><b>Exploded view.</b> Identify every component before assembly.</figcaption></figure>
-    <figure><img loading="lazy" src="img/part.webp" width="1500" height="1059" alt="Shop drawing of a cabinet side, with a measured label for every rail, rabbet and edge">
+    <figure><img loading="lazy" src="img/part.webp" width="1500" height="1060" alt="Shop drawing of a cabinet side, with a measured label for every rail, rabbet and edge">
       <figcaption><b>Shop drawings.</b> Know exactly where to cut and drill.</figcaption></figure>
   </div>
   <div class="three">
@@ -95,10 +95,11 @@
     <p>Download StoryStick Studio and explore a complete four-room project, or start designing something of your own.</p>
   </div>
   <p class="matters"><strong>Free beta through June 30, 2027</strong>Create as many projects as you like during the beta. After June 30, you can continue opening, editing and printing your existing projects. This version will no longer create new projects.</p>
+  <p><button type="button" class="button plain" id="new">What’s new in version 0.7.0</button></p>
   <div class="get">
     <div>
       <h3>Mac</h3>
-      <p>Version 0.6.0<br>macOS 12 or later<br>Apple silicon and Intel<br>28 MB</p>
+      <p>Version 0.7.0<br>macOS 12 or later<br>Apple silicon and Intel<br>36 MB</p>
       <p class="notice">This beta isn’t signed with Apple yet, so your Mac will warn you the first time you open it.</p>
       <a class="button" href="https://github.com/zunama/StoryStickWebsite/releases/latest/download/StoryStick-Studio-mac.zip">Download for Mac</a>
       <details>
@@ -113,7 +114,7 @@
     </div>
     <div>
       <h3>Windows</h3>
-      <p>Version 0.6.0<br>Windows 10 or 11<br>64-bit<br>24 MB</p>
+      <p>Version 0.7.0<br>Windows 10 or 11<br>64-bit<br>31 MB</p>
       <p class="notice">This beta isn’t signed for Windows yet, so Windows may warn you the first time you open it.</p>
       <a class="button" href="https://github.com/zunama/StoryStickWebsite/releases/latest/download/StoryStick-Studio-windows.zip">Download for Windows</a>
       <details>
@@ -148,11 +149,11 @@
 <section class="tint" id="questions">
   <h2>A few things you might be wondering.</h2>
   <div class="qa">
-    <details><summary>Can I build cabinets with basic tools?</summary><p>StoryStick is designed with the home workshop in mind. Its cutting layouts work with track saws and table saws, and its drilling jigs are designed for use with a handheld drill. The additional tools you’ll need depend on your construction method.</p></details>
-    <details><summary>What kind of cabinets can I build?</summary><p>StoryStick currently supports frameless plywood cabinets with full-overlay doors and drawer fronts. Face-frame construction is coming soon.</p></details>
-    <details><summary>How are the cabinets assembled?</summary><p>Choose dowels or screws. Cabinet backs sit in a rabbet, and base cabinets rest on a separate toe kick assembly.</p></details>
+    <details><summary>Can I build cabinets with basic tools?</summary><p>StoryStick is designed with the home workshop in mind. Its cutting layouts work with track saws and table saws, and the drilling jigs we’re developing are designed for use with a handheld drill. The additional tools you’ll need depend on your construction method.</p></details>
+    <details><summary>What kind of cabinets can I build?</summary><p>StoryStick currently supports frameless cabinets in plywood or melamine, with full-overlay doors and drawer fronts. Face-frame construction is coming soon.</p></details>
+    <details><summary>How are the cabinets assembled?</summary><p>Choose dowels or screws. Cabinet backs sit in a rabbet, and most base cabinets rest on a separate toe kick assembly. Closet sections have no back and screw to the wall.</p></details>
     <details><summary>Can I work in inches or millimeters?</summary><p>Yes. Choose your preferred measurement system for each project.</p></details>
-    <details><summary>Which hardware is supported?</summary><p>StoryStick currently supports Blum drawer runners and hinges, the 32 mm cabinet system and selected Rev-A-Shelf pullouts. Other manufacturers are coming soon.</p></details>
+    <details><summary>Which hardware is supported?</summary><p>StoryStick currently supports drawer runners from Blum, Salice, Accuride and Knape &amp; Vogt, hinges from Blum and Salice, the 32 mm cabinet system and selected Rev-A-Shelf pullouts. Other manufacturers are coming soon.</p></details>
     <details><summary>Do I need the StoryStick jigs?</summary><p>No. The shop drawings include hole locations and dimensions, so you can build your cabinets using your existing tools.</p></details>
     <details><summary>Where are my projects stored?</summary><p>On your computer. StoryStick works offline and checks for software updates when you open it.</p></details>
   </div>
@@ -188,7 +189,23 @@
 
 <footer>
   <img src="img/logo-dark.svg" alt="StoryStick Studio" width="1048" height="177" loading="lazy">
-  <p class="small">Blum and Rev-A-Shelf are trademarks of their owners, who aren’t connected with StoryStick Studio.</p>
+  <p class="small">Blum, Salice, Accuride, Knape &amp; Vogt and Rev-A-Shelf are trademarks of their owners, who aren’t connected with StoryStick Studio.</p>
 </footer>
+<dialog id="news" aria-labelledby="news-title">
+  <button type="button">Close</button>
+  <h2 id="news-title">What’s new in version 0.7.0</h2>
+  <dl>
+    <div><dt>A 3D room that looks real</dt><dd>See your cabinets in maple, cherry, walnut or melamine, with steel appliances, stone counters and sunlight. There’s a simpler look for slower computers.</dd></div>
+    <div><dt>Knobs and pulls</dt><dd>Choose the type, color and hole spacing for doors and for drawers. The drawings show where to drill.</dd></div>
+    <div><dt>More drawer runners and hinges</dt><dd>Blum MOVENTO, Salice runners and hinges, and side-mount slides from Accuride and Knape &amp; Vogt.</dd></div>
+    <div><dt>More ways to fill a closet</dt><dd>L-shaped corners, doors, and bridge cabinets that go above a hanging rod.</dd></div>
+    <div><dt>An easier way to add cabinets</dt><dd>Pick a category, a family and a size, or search by name or code.</dd></div>
+    <div><dt>Drag and lock</dt><dd>Drag cabinets along a wall, then lock walls, windows and cabinets so they stay put.</dd></div>
+    <div><dt>A clearer list of rooms</dt><dd>Every room, wall and cabinet in one list beside your drawing.</dd></div>
+    <div><dt>A more complete shopping list</dt><dd>It now counts the screws that hang the cabinets and hold the drawer fronts.</dd></div>
+  </dl>
+  <p class="small">Your existing projects open in the new version.</p>
+</dialog>
+<script src="news.js"></script>
 </body>
 </html>
