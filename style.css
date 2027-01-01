@@ -227,3 +227,4 @@ h1.sub{font-size:clamp(42px,5.4vw,72px)}
 #news h2{font-size:clamp(32px,4vw,44px)}
 #news dl{display:grid;gap:16px;margin:24px 0}#news dl div{display:block}#news dt{font-weight:600;font-size:19px}#news dd{font:400 17px/1.45 "Barlow",Arial,sans-serif}
 #new{background:#fff;cursor:pointer;margin:8px 0 24px}
+#news h3{font-size:26px;border-top:1px solid var(--line);padding-top:20px}
