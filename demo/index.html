@@ -64,6 +64,26 @@
     addEventListener("flutter-first-frame", () => wait.remove());
     const failed = () => { wait.textContent = "StoryStick Studio couldn't open. Check your connection, then reload the page."; };
   </script>
+  <script>
+    // Safari on a Mac tells of a pinch in events of its own, which Flutter doesn't hear. Other browsers send a wheel event with
+    // Ctrl, so a pinch is passed on as one. A touch screen's pinch already arrives as two fingers.
+    if ("GestureEvent" in window && !navigator.maxTouchPoints) {
+      let last = 1;
+      addEventListener("gesturestart", (event) => { event.preventDefault(); last = 1; }, { passive: false });
+      addEventListener("gestureend", (event) => event.preventDefault(), { passive: false });
+      addEventListener("gesturechange", (event) => {
+        event.preventDefault();
+        if (!(event.scale > 0)) return;
+        // Flutter reads a wheel's pixels as a zoom of e^(-pixels / 200), after multiplying them by the screen's density.
+        const deltaY = -200 * Math.log(event.scale / last) / devicePixelRatio;
+        last = event.scale;
+        event.target.dispatchEvent(new WheelEvent("wheel", {
+          deltaY, ctrlKey: true, clientX: event.clientX, clientY: event.clientY, screenX: event.screenX, screenY: event.screenY,
+          bubbles: true, cancelable: true, composed: true, view: window,
+        }));
+      }, { passive: false });
+    }
+  </script>
   <script src="flutter_bootstrap.js" async onerror="failed()"></script>
 </body>
 </html>
