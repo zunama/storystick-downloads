@@ -32,7 +32,7 @@ header .button{padding:10px 16px;font-size:16px;white-space:nowrap}
 .hero{background:var(--tint);text-align:center;overflow:hidden}
 .hero>div{display:grid;gap:20px;justify-items:center;padding:clamp(28px,4vw,52px) var(--side) clamp(20px,2.5vw,36px)}
 .hero h1 span{white-space:nowrap}
-.hero p{font-size:20px;max-width:36em}.hero .small{font-size:16px}
+.hero p{font-size:20px;max-width:36em}.hero .lead{font:600 30px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--purple)}.hero .small{font-size:16px}
 .hero .row{justify-content:center}
 /* The floor runs on past the bottom, down to the stick. */
 .hero>img{width:min(1180px,94vw);margin:0 auto;aspect-ratio:1500/900;object-fit:cover;object-position:top}
